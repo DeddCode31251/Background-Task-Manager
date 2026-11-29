@@ -43,20 +43,22 @@ def new_task(name, path,ex='python3'):
     except Exception as err:
         messagebox.showerror("Error", str(err))
 
-def close_task():
+def close_task(name):
     """ Close a task """
     process = tasks.get(name)
 
     if process is None:
-        print("[!!]: Error task not found")
-
-    if process.poll() is not None:
-        print("[!!] Task is already stopped")
         return
-    process.terminate()
-    process.wait()
+    try:
+        os.killpg(process.pid, signal.SIGTERM)
+        process.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        process.wait()
+    except ProcessLookupError:
+        pass
+    refresh_tasks()
 
-    print(f"[!!]: {name} stopped successfully")
     
 def run_background(name, path, ex="python3"):
     """ Run task in the background """
