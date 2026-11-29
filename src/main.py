@@ -27,7 +27,7 @@ def new_task(name, path,ex='python3'):
         process = subprocess.Popen(
             [ex, path],
             stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL
+            stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             start_new_session=True,
         )
@@ -60,32 +60,39 @@ def close_task(name):
     refresh_tasks()
 
     
-def run_background(name, path, ex="python3"):
+def run_background():
     """ Run task in the background """
-    try:
-        process = subprocess.Popen(
-            [ex, path],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            stdin=subprocess.DEVNULL,
-            start_new_session=True
+    name = name_entry.get().strip()
+    path = path_entry.get().strip()
+    ex = interpreter_entry.get().strip() or "python3"
+
+    if not name or not path:
+        messagebox.showwarning(
+            "Warning",
+            "Please enter a task name and script path."
         )
-
-        tasks[name] = process
-
-        print(f"[!!]: Success, {name} started in background")
-        print(f"[PID]: {process.pid}")
-
-        return process
-    except Exception as err:
-        print(f"[!!]: Could not start task: {err}")
-        return None
+        return
     
+    new_task(name, path, ex)
+    
+    
+# GUI Functions
+def browse_file():
+    pass
+
+def stop_selected():
+    pass
+
+def refresh_tasks():
+    pass
+
+def auto_refresh():
+    pass
 
 def ui():
     pass
     
 def main():
-    pass
+    ui()
 if __name__ = __main__:
     main()
