@@ -6,23 +6,42 @@ https://github.com/DeddCode31251/Background-Task-Manager/
 """
 import os
 import subprocess
+import signal
+import tkinter as tk
+
+from tkinter import ttk,filedialog,messagebox
 
 tasks = {}
 
 def new_task(name, path,ex='python3'):
     """ Add new Task """
+    
     if not os.path.isfile(path):
-        return print(f"[!!]: Error File not found")
-        
-    process = subprocess.Popen(
-        [ex, path],
-        stdout=subprocess.DEVNULL
-        stderr=subprocess.DEVNULL,
-        start_new_session=True,
-    )
+        messagebox.showerror("Error", "File not found!")
+        return
+    if name in tasks and tasks[name].poll() is None:
+        messagebox.showerror("Error", "Task already exists!")
+        return
+    
+    try:
+        process = subprocess.Popen(
+            [ex, path],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
 
-    tasks[name] = process
-    print(f"[!!]: {name} is working in the background")
+        tasks[name] = process
+        refresh_tasks()
+
+        messagebox.showinfo(
+            "Success",
+            f"{name} started successfully!\nPID: {process.pid}"
+        )
+
+    except Exception as err:
+        messagebox.showerror("Error", str(err))
 
 def close_task():
     """ Close a task """
