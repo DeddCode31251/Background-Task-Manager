@@ -77,8 +77,21 @@ def run_background():
     
     
 # GUI Functions
+
 def browse_file():
-    pass
+    """Open file picker."""
+    path = filedialog.askopenfilename(
+        title="Select a script",
+        filetypes= [
+            ("Python files", "*.py"),
+            ("Shell scripts", "*.sh"),
+            ("All files", "*.*")
+        ]
+    )
+
+    if path:
+        path_entry.delete(0, tk.END)
+        path_entry.insert(0, path)
 
 def stop_selected():
     pass
@@ -91,7 +104,10 @@ def auto_refresh():
 
 def ui():
     pass
-    
+
+
+# Main loop
+
 def main():
     ui()
 if __name__ = __main__:
