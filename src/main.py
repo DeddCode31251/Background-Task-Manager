@@ -30,9 +30,36 @@ def close_task():
 
     if process is None:
         print("[!!]: Error task not found")
+
+    if process.poll() is not None:
+        print("[!!] Task is already stopped")
+        return
+    process.terminate()
+    process.wait()
+
+    print(f"[!!]: {name} stopped successfully")
     
-def run_background():
-    pass
+def run_background(name, path, ex="python3"):
+    """ Run task in the background """
+    try:
+        process = subprocess.Popen(
+            [ex, path],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL,
+            start_new_session=True
+        )
+
+        tasks[name] = process
+
+        print(f"[!!]: Success, {name} started in background")
+        print(f"[PID]: {process.pid}")
+
+        return process
+    except Exception as err:
+        print(f"[!!]: Could not start task: {err}")
+        return None
+    
 
 def ui():
     pass
