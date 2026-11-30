@@ -1,4 +1,4 @@
-"""
+l"""
 Background Task Manager
 Made by Deadcode
 
@@ -94,14 +94,42 @@ def browse_file():
         path_entry.insert(0, path)
 
 def stop_selected():
-    pass
+    """ Stop the selected task """
+
+    selected = task_table.selection()
+
+    if not selected:
+        messagebox.showwarning(
+            "Warning",
+            "Select a task first"
+        )
+
+        return
+
+    name = task_table.item(selected[0], "values")[0]
+    close_task(name)
 
 def refresh_tasks():
-    pass
+    """ Refresh task information """
+    for item in task_table.get_children():
+        task_table.delete(item)
+    for name, process in tasks.items():
+        status = (
+            "Running"
+            if process.poll() is None
+            else "Stopped"
+        )
+
+        task_table.insert(
+            "",
+            tk.END,
+            values=(name, process.pid, status)
+        )
 
 def auto_refresh():
-    pass
-
+    """ Automatically refresh the task list"""
+    refresh_tasks()
+    root.after(1000, auto_refresh)
 def ui():
     pass
 
