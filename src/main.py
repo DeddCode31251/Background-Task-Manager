@@ -1,4 +1,4 @@
-l"""
+"""
 Background Task Manager
 Made by Deadcode
 
@@ -130,13 +130,127 @@ def auto_refresh():
     """ Automatically refresh the task list"""
     refresh_tasks()
     root.after(1000, auto_refresh)
+    
 def ui():
-    pass
+    global root
+    global name_entry
+    global path_entry
+    global interpreter_entry
+    global task_table
 
+    root = tk.Tk()
+
+    root.title("Background Task Manager | Deadcode")
+    root.geometry("750x500")
+    root.minsize(650, 450)
+
+    # Main container
+    main_frame = ttk.Frame(root, padding=20)
+    main_frame.pack(fill="both", expand=True)
+
+    # Title
+    title = ttk.Label(
+        main_frame,
+        text="Background Task Manager",
+        font=("Arial", 20, "bold")
+    )
+
+    title.pack(pady=(0,20))
+    # Input frame
+    input_frame = ttk.LabelFrame(
+        main_frame,
+        text="New Task",
+        padding=15
+    )
+    input_frame.pack(fill="x", pady=5)
+
+    # Task name
+    ttk.Label(input_frame, text="Task Name").grid(
+        row=0, column=0, sticky="w", pady=5
+    )
+
+    name_entry = ttk.Entry(input_frame, width=40)
+    name_entry.grid(row=0, column=1, padx=10, pady=5)
+
+    # Script path
+    ttk.Label(input_frame, text="Script Path").grid(
+        row=1, column=0, sticky="w", pady=5
+    )
+
+    path_entry = ttk.Entry(input_frame, width=40)
+    path_entry.grid(row=1, column=1, padx=10, pady=5)
+
+    browse_button = ttk.Button(
+        input_frame,
+        text="Browse",
+        command=browse_file
+    )
+    browse_button.grid(row=1, column=2, padx=5)
+
+    # Interpreter
+    ttk.Label(input_frame, text="Interpreter").grid(
+        row=2, column=0, sticky="w", pady=5
+    )
+
+    interpreter_entry = ttk.Entry(input_frame, width=40)
+    interpreter_entry.insert(0, "python3")
+    interpreter_entry.grid(row=2, column=1, padx=10, pady=5)
+
+    # Buttons
+    button_frame = ttk.Frame(main_frame)
+    button_frame.pack(fill="x", pady=15)
+
+    ttk.Button(
+        button_frame,
+        text="Start Task",
+        command=run_background
+    ).pack(side="left", padx=5)
+
+    ttk.Button(
+        button_frame,
+        text="Stop Selected",
+        command=stop_selected
+    ).pack(side="left", padx=5)
+
+    ttk.Button(
+        button_frame,
+        text="Refresh",
+        command=refresh_tasks
+    ).pack(side="left", padx=5)
+
+    # Task table
+    table_frame = ttk.LabelFrame(
+        main_frame,
+        text="Running Tasks",
+        padding=10
+    )
+    table_frame.pack(fill="both", expand=True)
+
+    columns = ("name", "pid", "status")
+
+    task_table = ttk.Treeview(
+        table_frame,
+        columns=columns,
+        show="headings"
+    )
+
+    task_table.heading("name", text="Task Name")
+    task_table.heading("pid", text="PID")
+    task_table.heading("status", text="Status")
+    task_table.column("name", width=250)
+    task_table.column("pid", width=100)
+    task_table.column("status", width=150)
+
+    task_table.pack(fill="both", expand=True)
+
+    # Automatic refresh
+    auto_refresh()
+
+    root.mainloop()
 
 # Main loop
 
 def main():
     ui()
-if __name__ = __main__:
+if __name__ == "__main__":
     main()
