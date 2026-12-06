@@ -2,7 +2,7 @@
 Background-Task-Manager made with python for linux
 
 # Author
-Deadcode
+Mark Richard
 
 # License
-MIT
+Under License.
